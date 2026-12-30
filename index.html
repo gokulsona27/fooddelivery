@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Foodie Hub — Delicious Food, Delivered Fresh</title>
+    <meta
+      name="description"
+      content="Explore wood-fired pizza, smashed burgers, royal biryani, creamy pasta, desserts, and chilled beverages from Foodie Hub. Order fresh food online with instant cart tracking."
+    />
+    <meta property="og:title" content="Foodie Hub — Delicious Food, Delivered Fresh" />
+    <meta
+      property="og:description"
+      content="Freshly prepared pizza, burgers, biryani, pasta, desserts, and beverages delivered hot to your doorstep."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Google Fonts: Bricolage Grotesque (Display) & Plus Jakarta Sans (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <!-- Main Stylesheet (Relative path for GitHub Pages compatibility) -->
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <!-- Skip Link for Accessibility -->
+    <a class="skip-link" href="#menu">Skip to menu</a>
+
+    <!-- ==================== HEADER / NAVIGATION ==================== -->
+    <header class="site-header" id="siteHeader">
+      <div class="container header-inner">
+        <!-- Zone 1: Brand Wordmark -->
+        <a href="#home" class="brand-logo" aria-label="Foodie Hub home">
+          Foodie<span>Hub</span>
+        </a>
+
+        <!-- Zone 2: Single-line Navigation Links -->
+        <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
+          <a href="#home" class="nav-link active">Home</a>
+          <a href="#categories" class="nav-link">Categories</a>
+          <a href="#menu" class="nav-link">Menu</a>
+          <a href="#about" class="nav-link">About Us</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+
+        <!-- Zone 3: Primary Action (Cart Button) + Mobile Menu Toggle -->
+        <div class="header-actions">
+          <button
+            type="button"
+            class="cart-trigger"
+            id="openCartBtn"
+            aria-label="Open shopping cart"
+            aria-controls="cartDrawer"
+            aria-expanded="false"
+          >
+            <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+            <span class="cart-trigger-label">Cart</span>
+            <span class="cart-count" id="cartCount">0</span>
+          </button>
+
+          <button
+            type="button"
+            class="mobile-menu-toggle"
+            id="mobileMenuToggle"
+            aria-label="Toggle navigation menu"
+            aria-controls="mainNav"
+            aria-expanded="false"
+          >
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ==================== HERO SECTION ==================== -->
+      <section class="hero" id="home" aria-label="Welcome to Foodie Hub">
+        <div class="hero-media" aria-hidden="true">
+          <img
+            src="./images/hero-spread.jpg"
+            alt="Gourmet spread featuring wood-fired pizza, saffron biryani, smash burger, and penne pasta"
+            class="hero-bg-img"
+            referrerpolicy="no-referrer"
+          />
+          <div class="hero-scrim"></div>
+        </div>
+
+        <div class="container hero-content">
+          <div class="hero-text">
+            <h1 class="hero-title">Delicious Food, Delivered Fresh!</h1>
+            <p class="hero-description">
+              Crafted to order with peak-season ingredients, bold house spices, and warm artisan bread. From wood-fired pizza to slow-cooked dum biryani, your favorite meal arrives hot at your door.
+            </p>
+            <div class="hero-actions">
+              <a href="#menu" class="btn btn-primary">
+                Explore Menu
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+              <button type="button" class="btn btn-outline-light" id="heroOrderNowBtn">
+                Order Now
+              </button>
+            </div>
+
+            <div class="hero-facts" aria-label="Service highlights">
+              <span>30 min average delivery</span>
+              <span class="sep" aria-hidden="true">·</span>
+              <span>Fresh daily kitchen prep</span>
+              <span class="sep" aria-hidden="true">·</span>
+              <span>4.8 customer rating</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== FOOD CATEGORIES ==================== -->
+      <section class="section categories-section" id="categories" aria-labelledby="categoriesHeading">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title" id="categoriesHeading">Explore Categories</h2>
+              <p class="section-subtitle">
+                Select a category to filter our menu and discover fresh chef-crafted favorites.
+              </p>
+            </div>
+            <button type="button" class="link-action" id="viewAllCategoriesBtn">
+              View full menu
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <div class="categories-grid" id="categoriesGrid">
+            <!-- Rendered by js/script.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== POPULAR FOOD ITEMS ==================== -->
+      <section class="section menu-section" id="menu" aria-labelledby="menuHeading">
+        <div class="container">
+          <div class="menu-header-row">
+            <div>
+              <h2 class="section-title" id="menuHeading">Popular Food Items</h2>
+              <p class="section-subtitle">
+                Handpicked bestsellers prepared fresh when you place your order.
+              </p>
+            </div>
+
+            <div class="menu-controls">
+              <div class="search-field">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <label for="menuSearch" class="sr-only">Search dishes</label>
+                <input
+                  type="search"
+                  id="menuSearch"
+                  placeholder="Search dishes..."
+                  autocomplete="off"
+                />
+              </div>
+
+              <label for="menuSort" class="sr-only">Sort dishes</label>
+              <select id="menuSort" class="sort-select" aria-label="Sort menu items">
+                <option value="featured">Sort: Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="rating-desc">Highest Rated</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Interactive Category Filter Tabs -->
+          <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="Filter dishes by category">
+            <!-- Rendered by js/script.js -->
+          </div>
+
+          <!-- Product Cards Grid -->
+          <div class="products-grid" id="productsGrid" aria-live="polite">
+            <!-- Rendered by js/script.js -->
+          </div>
+
+          <!-- Empty Filter State -->
+          <div class="menu-empty" id="menuEmpty" hidden>
+            <p class="menu-empty-title">No dishes match your search.</p>
+            <p class="menu-empty-sub">Try another keyword or clear your active filter.</p>
+            <button type="button" class="btn btn-secondary" id="resetFiltersBtn">
+              Show All Dishes
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SPECIAL OFFER SECTION ==================== -->
+      <section class="offer-section" id="offers" aria-labelledby="offerHeading">
+        <div class="container offer-inner">
+          <div class="offer-copy">
+            <h2 class="offer-title" id="offerHeading">Get 20% OFF on Your First Order!</h2>
+            <p class="offer-description">
+              Apply promo code <strong class="promo-inline">FIRST20</strong> inside your shopping cart to unlock 20% off your meal, plus free delivery on all orders above ₹499.
+            </p>
+            <div class="offer-actions">
+              <button type="button" class="btn btn-primary" id="applyOfferBtn">
+                Apply Code &amp; Shop Now
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </button>
+              <button type="button" class="btn btn-outline-light" id="copyPromoBtn">
+                <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                Copy FIRST20
+              </button>
+            </div>
+          </div>
+
+          <div class="offer-visual">
+            <img
+              src="./images/biryani.jpg"
+              alt="Steaming Hyderabadi Dum Biryani served in a hammered copper handi with fresh mint and cucumber raita"
+              referrerpolicy="no-referrer"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABOUT US & WHY CHOOSE US ==================== -->
+      <section class="section about-section" id="about" aria-labelledby="aboutHeading">
+        <div class="container">
+          <div class="about-grid">
+            <div class="about-image-wrap">
+              <img
+                src="./images/pizza.jpg"
+                alt="Freshly baked wood-fired Margherita pizza topped with buffalo mozzarella and fresh basil leaves"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+
+            <div class="about-copy">
+              <h2 class="section-title" id="aboutHeading">Crafted With Fresh Ingredients Every Single Day</h2>
+              <p class="about-paragraph">
+                At Foodie Hub, great food starts long before the stove heats up. Our chefs hand-pick crisp local produce, grind aromatic spice blends in small batches, and ferment our pizza dough for 24 hours so every bite tastes unmistakably fresh.
+              </p>
+              <p class="about-paragraph">
+                Whether you are craving a comforting bowl of slow-cooked biryani, a blistered wood-fired Margherita, or a late-night chocolate lava cake, we pack every order to stay warm, crisp, and satisfying from our kitchen straight to your table.
+              </p>
+
+              <div class="about-metrics">
+                <div class="metric-item">
+                  <span class="metric-value">24 hrs</span>
+                  <span class="metric-label">Slow dough fermentation</span>
+                </div>
+                <div class="metric-item">
+                  <span class="metric-value">30 min</span>
+                  <span class="metric-label">Average delivery time</span>
+                </div>
+                <div class="metric-item">
+                  <span class="metric-value">15,000+</span>
+                  <span class="metric-label">Happy local diners</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Why Choose Us -->
+          <div class="why-us-block" aria-labelledby="whyUsHeading">
+            <h3 class="why-us-heading" id="whyUsHeading">Why Choose Foodie Hub</h3>
+            <div class="features-grid">
+              <article class="feature-item">
+                <span class="feature-icon" aria-hidden="true">
+                  <i class="fa-solid fa-leaf"></i>
+                </span>
+                <h4 class="feature-title">Fresh Ingredients</h4>
+                <p class="feature-text">
+                  Locally sourced vegetables, farm-fresh dairy, and whole spices prepped every morning with zero shortcuts.
+                </p>
+              </article>
+
+              <article class="feature-item">
+                <span class="feature-icon" aria-hidden="true">
+                  <i class="fa-solid fa-motorcycle"></i>
+                </span>
+                <h4 class="feature-title">Fast Delivery</h4>
+                <p class="feature-text">
+                  Insulated doorstep delivery engineered to bring meals hot and crisp within 30 minutes across the city.
+                </p>
+              </article>
+
+              <article class="feature-item">
+                <span class="feature-icon" aria-hidden="true">
+                  <i class="fa-solid fa-indian-rupee-sign"></i>
+                </span>
+                <h4 class="feature-title">Affordable Prices</h4>
+                <p class="feature-text">
+                  Honest restaurant pricing, generous portion sizes, and everyday combo savings with no hidden fees.
+                </p>
+              </article>
+
+              <article class="feature-item">
+                <span class="feature-icon" aria-hidden="true">
+                  <i class="fa-solid fa-award"></i>
+                </span>
+                <h4 class="feature-title">Best Quality Food</h4>
+                <p class="feature-text">
+                  Small-batch cooking by experienced chefs who taste, balance, and inspect every dish before packing.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== CONTACT SECTION ==================== -->
+      <section class="section contact-section" id="contact" aria-labelledby="contactHeading">
+        <div class="container contact-grid">
+          <div class="contact-info">
+            <h2 class="section-title" id="contactHeading">Get in Touch</h2>
+            <p class="section-subtitle">
+              Have a question about ingredients, catering, or your order? Send us a message and our team will get back to you promptly.
+            </p>
+
+            <dl class="contact-details">
+              <div class="contact-row">
+                <dt>
+                  <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                  Address
+                </dt>
+                <dd>42 Indiranagar 100 Feet Road, Bengaluru, Karnataka 560038</dd>
+              </div>
+              <div class="contact-row">
+                <dt>
+                  <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                  Phone
+                </dt>
+                <dd><a href="tel:+918041239876">+91 80 4123 9876</a></dd>
+              </div>
+              <div class="contact-row">
+                <dt>
+                  <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                  Email
+                </dt>
+                <dd><a href="mailto:hello@foodiehub.in">hello@foodiehub.in</a></dd>
+              </div>
+              <div class="contact-row">
+                <dt>
+                  <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                  Hours
+                </dt>
+                <dd>Daily, 11:00 AM – 11:30 PM IST</dd>
+              </div>
+            </dl>
+          </div>
+
+          <form class="contact-form" id="contactForm" novalidate aria-label="Contact Foodie Hub form">
+            <div class="form-group">
+              <label for="contactName">Name</label>
+              <input
+                type="text"
+                id="contactName"
+                name="name"
+                placeholder="Your full name"
+                required
+                autocomplete="name"
+              />
+              <span class="field-error" id="nameError" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="contactEmail">Email</label>
+              <input
+                type="email"
+                id="contactEmail"
+                name="email"
+                placeholder="you@example.com"
+                required
+                autocomplete="email"
+              />
+              <span class="field-error" id="emailError" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="contactMessage">Message</label>
+              <textarea
+                id="contactMessage"
+                name="message"
+                rows="4"
+                placeholder="Tell us how we can help..."
+                required
+              ></textarea>
+              <span class="field-error" id="messageError" role="alert"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">
+              Send Message
+              <i class="fa-regular fa-paper-plane" aria-hidden="true"></i>
+            </button>
+
+            <p class="form-success" id="contactSuccess" role="status" hidden>
+              Thank you for reaching out. Your message has been received and our team will reply soon.
+            </p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="site-footer">
+      <div class="container footer-top">
+        <div class="footer-brand-col">
+          <a href="#home" class="brand-logo footer-logo">Foodie<span>Hub</span></a>
+          <p class="footer-tagline">
+            Fresh ingredients, bold flavors, and fast doorstep delivery across every neighborhood we serve.
+          </p>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer quick links">
+          <h3 class="footer-heading">Quick Links</h3>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#categories">Categories</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-social-col">
+          <h3 class="footer-heading">Follow Us</h3>
+          <div class="social-links" aria-label="Social media">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+            </a>
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+              <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+            </a>
+            <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X">
+              <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+            </a>
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+              <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <p>&copy; <span id="currentYear">2026</span> Foodie Hub. All rights reserved.</p>
+        <p class="footer-note">Prices shown in Indian Rupees (₹)</p>
+      </div>
+    </footer>
+
+    <!-- ==================== SHOPPING CART DRAWER ==================== -->
+    <div class="cart-backdrop" id="cartBackdrop" hidden></div>
+    <aside
+      class="cart-drawer"
+      id="cartDrawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cartDrawerTitle"
+      aria-hidden="true"
+    >
+      <div class="cart-drawer-header">
+        <h2 id="cartDrawerTitle">Your Cart (<span id="drawerItemCount">0</span>)</h2>
+        <button type="button" class="icon-close-btn" id="closeCartBtn" aria-label="Close shopping cart">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="cart-drawer-body" id="cartItemsContainer">
+        <!-- Populated by js/script.js -->
+      </div>
+
+      <div class="cart-drawer-footer" id="cartFooter">
+        <form class="promo-form" id="promoForm">
+          <label for="promoInput" class="sr-only">Promo code</label>
+          <input
+            type="text"
+            id="promoInput"
+            placeholder="Promo code (try FIRST20)"
+            autocomplete="off"
+          />
+          <button type="submit" class="btn btn-secondary">Apply</button>
+        </form>
+        <p class="promo-feedback" id="promoFeedback" role="status"></p>
+
+        <dl class="cart-totals">
+          <div class="total-row">
+            <dt>Subtotal</dt>
+            <dd id="cartSubtotal">₹0</dd>
+          </div>
+          <div class="total-row discount-row" id="discountRow" hidden>
+            <dt>
+              Discount (<span id="activePromoLabel">FIRST20</span>)
+              <button type="button" class="remove-promo-btn" id="removePromoBtn">Remove</button>
+            </dt>
+            <dd id="cartDiscount">-₹0</dd>
+          </div>
+          <div class="total-row">
+            <dt>Delivery</dt>
+            <dd id="cartDelivery">₹40</dd>
+          </div>
+          <div class="total-row grand-total">
+            <dt>Total</dt>
+            <dd id="cartTotal">₹0</dd>
+          </div>
+        </dl>
+
+        <div class="cart-footer-actions">
+          <button type="button" class="btn btn-primary btn-full" id="checkoutBtn">
+            Place Order
+          </button>
+          <button type="button" class="text-danger-btn" id="clearCartBtn">
+            Clear Cart
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Order Confirmation Modal (Static Demo Summary) -->
+    <div class="cart-order-confirmation" id="orderConfirmation" role="status" aria-live="polite" hidden>
+      <div class="order-confirm-card">
+        <span class="confirm-icon" aria-hidden="true">
+          <i class="fa-solid fa-check"></i>
+        </span>
+        <h3>Order Confirmed</h3>
+        <p id="orderSummaryText">
+          Your order has been placed as a demo checkout. Estimated delivery is 30 minutes.
+        </p>
+        <button type="button" class="btn btn-primary" id="closeOrderConfirmBtn">
+          Continue Browsing
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+      <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+      <span id="toastMessage">Added to cart</span>
+    </div>
+
+    <!-- Main JavaScript (Relative path for GitHub Pages compatibility) -->
+    <script type="module" src="./js/script.js"></script>
+  </body>
+</html>

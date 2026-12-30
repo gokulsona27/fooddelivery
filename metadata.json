@@ -1,0 +1,6 @@
+{
+  "name": "Foodie Hub",
+  "description": "A modern, responsive static food-ordering website featuring fresh dishes, category browsing, promo codes, and a localStorage shopping cart.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
